@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman - Perpustakaan SMK Sasmita Jaya 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading + Navbar sama -->
+    
+    <section class="peminjaman-section py-5">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-exchange-alt"></i> Peminjaman Buku</h1>
+                <p>1 Buku/Siswa • 1 Minggu • Denda Rp1.000/hari</p>
+            </div>
+
+            <!-- FORM PEMINJAMAN -->
+            <div class="peminjaman-form-card">
+                <h3>Peminjam Baru</h3>
+                <form id="formPeminjaman">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pilih Siswa</label>
+                            <select id="selectSiswa" required>
+                                <option value="">-- Pilih Siswa --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pilih Buku</label>
+                            <select id="selectBuku" required>
+                                <option value="">-- Pilih Buku Tersedia --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">Pinjam Buku</button>
+                </form>
+            </div>
+
+            <!-- RIWAYAT PEMINJAMAN -->
+            <div class="card mt-5">
+                <h3><i class="fas fa-history"></i> Riwayat Peminjaman</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Siswa</th>
+                                <th>Buku</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Jatuh Tempo</th>
+                                <th>Kembali</th>
+                                <th>Denda</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableRiwayat">
+                            <!-- Diisi JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"></footer>
+    <script src="script.js"></script>
+</body>
+</html>

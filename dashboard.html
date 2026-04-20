@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Perpustakaan SMK Sasmita Jaya 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <img src="logo_sasmita.png" alt="SMK Sasmita Jaya 1" class="logo-loading">
+            <h3>Dashboard Loading...</h3>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR (Sama seperti index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo_sasmita.png" alt="Logo" class="nav-logo-img">
+                <span>Perpustakaan SMK Sasmita Jaya 1</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="dashboard.html" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="buku.html" class="nav-link"><i class="fas fa-book"></i> Buku</a></li>
+                <li><a href="peminjaman.html" class="nav-link"><i class="fas fa-exchange-alt"></i> Peminjaman</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="dashboard py-5">
+        <div class="container">
+            <!-- STATISTIK Utama -->
+            <div class="stats-grid mb-5">
+                <div class="stat-card primary">
+                    <i class="fas fa-book"></i>
+                    <div>
+                        <h3 id="totalBukuDash">0</h3>
+                        <span>Total Buku</span>
+                    </div>
+                </div>
+                <div class="stat-card success">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="totalSiswaDash">0</h3>
+                        <span>Total Siswa</span>
+                    </div>
+                </div>
+                <div class="stat-card warning">
+                    <i class="fas fa-exchange-alt"></i>
+                    <div>
+                        <h3 id="peminjamanAktifDash">0</h3>
+                        <span>Peminjaman Aktif</span>
+                    </div>
+                </div>
+                <div class="stat-card danger">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3 id="dendaTotal">Rp 0</h3>
+                        <span>Total Denda</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card action-card">
+                        <h4><i class="fas fa-plus-circle"></i> Tambah Buku Baru</h4>
+                        <form id="formTambahBuku">
+                            <input type="text" id="judulBuku" placeholder="Judul Buku" required>
+                            <input type="text" id="penulisBuku" placeholder="Penulis" required>
+                            <select id="kategoriBuku" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="Buku Pelajaran">Buku Pelajaran</option>
+                                <option value="Novel">Novel</option>
+                                <option value="Referensi">Referensi</option>
+                            </select>
+                            <input type="text" id="rakBuku" placeholder="Lokasi Rak (ex: Rak A1)" required>
+                            <button type="submit">Tambah Buku</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card action-card">
+                        <h4><i class="fas fa-user-plus"></i> Tambah Siswa</h4>
+                        <form id="formTambahSiswa">
+                            <input type="text" id="nisSiswa" placeholder="NIS" required>
+                            <input type="text" id="namaSiswa" placeholder="Nama Lengkap" required>
+                            <input type="text" id="kelasSiswa" placeholder="Kelas (ex: XII TKJ 1)" required>
+                            <input type="tel" id="telpSiswa" placeholder="No. WhatsApp">
+                            <button type="submit">Tambah Siswa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLE PEMINJAMAN TERBARU -->
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-list"></i> Peminjaman Terbaru</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama Siswa</th>
+                                <th>Buku</th>
+                                <th>Tgl Pinjam</th>
+                                <th>Jatuh Tempo</th>
+                                <th>Status</th>
+                                <th>Denda</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePeminjaman">
+                            <!-- Data akan dimuat oleh JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SMK Sasmita Jaya 1 | Waterfall Model - Joseph Siadari</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load dashboard specific
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+            setupForms();
+        });
+    </script>
+</body>
+</html>

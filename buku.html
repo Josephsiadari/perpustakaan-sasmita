@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Buku - Perpustakaan SMK Sasmita Jaya 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading + Navbar sama seperti sebelumnya -->
+    <div id="loadingScreen" class="loading-screen"><!-- sama --></div>
+    <nav class="navbar"><!-- sama --></nav>
+
+    <section class="buku-section py-5">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-book"></i> Katalog Buku</h1>
+                <p>Judul • Penulis • Lokasi Rak • Status</p>
+            </div>
+
+            <!-- FILTER -->
+            <div class="filter-card mb-4">
+                <div class="filter-group">
+                    <select id="filterKategori">
+                        <option value="">Semua Kategori</option>
+                        <option value="Buku Pelajaran">Buku Pelajaran</option>
+                        <option value="Novel">Novel</option>
+                        <option value="Referensi">Referensi</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">Semua Status</option>
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Dipinjam">Dipinjam</option>
+                    </select>
+                    <button onclick="filterBuku()" class="btn-filter">Filter <i class="fas fa-filter"></i></button>
+                    <button onclick="tampilkanSemua()" class="btn-reset">Reset</button>
+                </div>
+            </div>
+
+            <!-- TABEL BUKU -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Judul</th>
+                            <th>Penulis</th>
+                            <th>Kategori</th>
+                            <th>Rak</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBuku">
+                        <!-- Diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TOMBOL TAMBAH BUKU -->
+            <div class="fab" onclick="toggleFormBuku()">
+                <i class="fas fa-plus"></i>
+            </div>
+
+            <!-- MODAL TAMBAH BUKU -->
+            <div id="modalBuku" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="toggleFormBuku()">&times;</span>
+                    <h3>Tambah Buku Baru</h3>
+                    <form id="formBuku">
+                        <input type="text" id="inputJudul" placeholder="Judul Buku" required>
+                        <input type="text" id="inputPenulis" placeholder="Penulis" required>
+                        <select id="inputKategori" required>
+                            <option value="">Kategori</option>
+                            <option value="Buku Pelajaran">Buku Pelajaran</option>
+                            <option value="Novel">Novel</option>
+                            <option value="Referensi">Referensi</option>
+                        </select>
+                        <input type="text" id="inputRak" placeholder="Lokasi Rak (A1, B2, dll)" required>
+                        <button type="submit">Simpan Buku</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><!-- sama --></footer>
+    <script src="script.js"></script>
+</body>
+</html>

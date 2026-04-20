@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan SMK Sasmita Jaya 1 Pamulang</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- LOADING SCREEN dengan LOGO SEKOLAH -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <img src="logo_sasmita.png" alt="SMK Sasmita Jaya 1" class="logo-loading">
+            <h3>Perpustakaan Digital</h3>
+            <div class="spinner"></div>
+            <p>Waterfall Model - Joseph Siadari</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo_sasmita.png" alt="Logo" class="nav-logo-img">
+                <span>Perpustakaan SMK Sasmita Jaya 1</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="buku.html" class="nav-link"><i class="fas fa-book"></i> Buku</a></li>
+                <li><a href="peminjaman.html" class="nav-link"><i class="fas fa-exchange-alt"></i> Peminjaman</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Selamat Datang di Perpustakaan Digital</h1>
+                <p class="hero-subtitle">SMK Sasmita Jaya 1 Pamulang - Terakreditasi A</p>
+                
+                <!-- STATISTIK CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <h3 id="totalBuku">25</h3>
+                            <span>Total Buku</span>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3 id="totalSiswa">150</h3>
+                            <span>Siswa Aktif</span>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <i class="fas fa-exchange-alt"></i>
+                        <div>
+                            <h3 id="peminjamanAktif">8</h3>
+                            <span>Peminjaman</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEARCH KATALOG -->
+                <div class="search-section">
+                    <h3><i class="fas fa-search"></i> Cari Buku</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Judul, Penulis, atau Rak...">
+                        <button onclick="cariBuku()"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SMK Sasmita Jaya 1 Pamulang | Waterfall Model by <strong>Joseph Siadari (231011400963)</strong></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
